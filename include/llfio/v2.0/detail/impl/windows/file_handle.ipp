@@ -482,7 +482,7 @@ result<file_handle::extent_pair> file_handle::clone_extents_to(file_handle::exte
       }
       return ret;
     }
-    const auto page_size = utils::page_size();
+    const auto page_size = static_cast<extent_type>(utils::page_size());
     const auto destoffsetdiff = destoffset - extent.offset;
     struct workitem
     {
