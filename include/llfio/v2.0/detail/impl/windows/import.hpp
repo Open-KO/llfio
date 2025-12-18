@@ -922,13 +922,16 @@ namespace windows_nt_kernel
     MEMORY_WORKING_SET_BLOCK WorkingSetInfo[1];
   } MEMORY_WORKING_SET_INFORMATION, *PMEMORY_WORKING_SET_INFORMATION;
 
-  // Borrowed from https://processhacker.sourceforge.io/doc/ntmmapi_8h_source.html
+  // Borrowed from https://github.com/winsiderss/systeminformer/blob/f11386415b0d5ba3bb6df2b6977a74073126c518/phnt/include/ntmmapi.h#L188
   typedef struct _MEMORY_REGION_INFORMATION
   {
     PVOID AllocationBase;
     ULONG AllocationProtect;
     ULONG RegionType;  // MEM_IMAGE, MEM_MAPPED, or MEM_PRIVATE
     SIZE_T RegionSize;
+    SIZE_T CommitSize;
+    ULONG_PTR PartitionId; // 19H1
+    ULONG_PTR NodePreference; // 20H1	
   } MEMORY_REGION_INFORMATION, *PMEMORY_REGION_INFORMATION;
 
   // Borrowed from https://processhacker.sourceforge.io/doc/ntmmapi_8h_source.html
